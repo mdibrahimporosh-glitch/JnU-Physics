@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Noto Serif Bengali', 'Hind Siliguri', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* KaTeX typography polish for Bengali inline flow */
+.katex {
+  font-size: 1.06em;
+  line-height: 1.35;
+}
+
+.katex-display {
+  margin: 0.35rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.katex-display > .katex {
+  font-size: 1.15em;
+}
+
+/* Offline CSS stacked-fraction fallback if KaTeX ever throws */
+.math-fallback-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.2em;
+  line-height: 1.1;
+  font-style: italic;
+}
+
+.math-fallback-frac > .num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.2em 0.1em;
+}
+
+.math-fallback-frac > .den {
+  padding: 0.1em 0.2em 0;
+}
+
+/* Clean custom subtle scrollbars for formula grids and horizontal tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
